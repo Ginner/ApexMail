@@ -169,6 +169,7 @@ let
     set use_threads = threads
     set uncollapse_jump
     set charset = "utf-8"
+    set assumed_charset = "utf-8"
     set send_charset = "utf-8:iso-8859-1:us-ascii"
     set allow_8bit = yes
     set pager_index_lines = 15
@@ -664,9 +665,9 @@ in
         {
           "neomutt/mailcap".text = ''
             text/plain; ${pkgs.coreutils}/bin/cat %s; copiousoutput
-            text/*; ${pkgs.coreutils}/bin/cat %s; copiousoutput
-            text/html; ${pkgs.lynx}/bin/lynx -dump -width=120 -stdin; nametemplate=%s.html; copiousoutput
+            text/html; ${pkgs.lynx}/bin/lynx -dump -width=120 -assume_charset=%{charset} -display_charset=utf-8 -stdin; nametemplate=%s.html; copiousoutput
             text/html; ${pkgs.w3m}/bin/w3m -dump -cols 120 -T text/html -I %{charset} -O utf-8; copiousoutput
+            text/*; ${pkgs.coreutils}/bin/cat %s; copiousoutput
             application/pdf; ${pkgs.xdg-utils}/bin/xdg-open %s &
             image/*; ${pkgs.xdg-utils}/bin/xdg-open %s &
             audio/*; ${pkgs.xdg-utils}/bin/xdg-open %s &
